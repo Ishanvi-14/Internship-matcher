@@ -1,68 +1,71 @@
 /* src/App.css */
-:root {
-  /* The New "Stellar" Color Palette (Default) */
-  --background-color: #0D1117;
-  --primary-accent: #E040FB;   /* Cyber Pink/Magenta */
-  --secondary-accent: #00F5D4; /* Cosmic Teal */
-  --text-primary: #E6EDF3;
-  --text-secondary: #8B949E;
-  --border-color: #30363D;
-  --card-background: #161B22;
-  --card-shadow: rgba(0, 0, 0, 0.2);
+
+/* General Layout and Centering */
+.App {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 100vh;
+  text-align: center;
+  padding: 20px;
 }
 
-.high-contrast {
-  /* High-Contrast Accessibility Override */
-  --background-color: #000000;
-  --primary-accent: #FFFF00;   /* Bright Yellow */
-  --secondary-accent: #00FFFF; /* Bright Cyan */
-  --text-primary: #FFFFFF;
-  --text-secondary: #CCCCCC;
-  --border-color: #FFFFFF;
-  --card-background: #000000;
-  --card-shadow: rgba(255, 255, 255, 0.5);
+.hero {
+  margin-bottom: 40px;
+  text-align: center;
 }
 
-body {
-  margin: 0;
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--background-color);
-  color: var(--text-primary);
-  transition: background-color 0.3s, color 0.3s;
-  /* Subtle background pattern for the default theme */
-  background-image: radial-gradient(var(--border-color) 1px, transparent 0);
-  background-size: 30px 30px;
-}
-/* Remove the pattern in high contrast for less visual noise */
-.high-contrast body {
-    background-image: none;
-}
-
-.App { max-width: 800px; margin: 0 auto; padding: 20px; }
-
-.hero { text-align: center; margin-bottom: 40px; }
 .hero h1 {
-  font-size: 2.8em;
+  font-size: 3em;
   color: var(--text-primary);
   text-shadow: 0 0 10px var(--primary-accent);
 }
-.hero p { color: var(--text-secondary); }
 
+.hero p {
+  color: var(--text-secondary);
+  font-size: 1.2em;
+}
+
+/* Profile form layout */
 .profile-form {
   background: var(--card-background);
-  padding: 30px;
+  padding: 40px;
   border-radius: 12px;
   border: 1px solid var(--border-color);
   margin-bottom: 40px;
+  width: 100%;
+  max-width: 600px; /* Max width for form */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-.form-group { margin: 0; }
-.form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-secondary); }
+/* Form Grid - Responsiveness */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin: 0;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
 
 .form-group input, .form-group select {
-  width: 100%; padding: 12px; border: 1px solid var(--border-color);
-  border-radius: 6px; font-size: 1em; box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1em;
   background-color: var(--background-color);
   color: var(--text-primary);
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -71,24 +74,108 @@ body {
 .form-group input:focus, .form-group select:focus {
   outline: none;
   border-color: var(--primary-accent);
-  box-shadow: 0 0 10px var(--primary-accent);
+  box-shadow: 0 0 5px var(--primary-accent);
 }
 
+/* Button styles */
 button[type="submit"] {
-  width: 100%; padding: 15px;
+  width: 100%;
+  padding: 15px;
   background: linear-gradient(90deg, var(--primary-accent) 0%, var(--secondary-accent) 100%);
-  color: #0D1117; font-weight: bold; border: none;
-  border-radius: 6px; font-size: 1.2em; cursor: pointer;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.2em;
+  cursor: pointer;
   transition: transform 0.2s;
 }
-.high-contrast button[type="submit"] {
-    background: var(--primary-accent);
-    color: var(--background-color);
-    border: 2px solid var(--text-primary);
+
+button[type="submit"]:hover {
+  transform: scale(1.05);
 }
 
-.results-section h2 { border-bottom: 2px solid var(--primary-accent); padding-bottom: 10px; }
+/* Default theme (Stellar) */
+:root {
+  --background-color: #0D1117;
+  --primary-accent: #E040FB;   /* Cyber Pink/Magenta */
+  --secondary-accent: #00F5D4; /* Cosmic Teal */
+  --text-primary: #E6EDF3;
+  --text-secondary: #8B949E;
+  --border-color: #30363D;
+  --card-background: #161B22;
+  --card-shadow: rgba(0, 0, 0, 0.2);
+  --hover-color: #21262d;
+}
 
+/* High-Contrast Accessibility Override */
+.high-contrast {
+  --background-color: #000000;
+  --primary-accent: #FFFF00;   /* Bright Yellow */
+  --secondary-accent: #00FFFF; /* Bright Cyan */
+  --text-primary: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --border-color: #FFFFFF;
+  --card-background: #000000;
+  --card-shadow: rgba(255, 255, 255, 0.5);
+  --hover-color: #333;
+}
+
+/* Light Theme */
+[data-theme='light'] {
+  --background-color: #f0f4f8;  /* Light background */
+  --primary-accent: #3182CE;     /* Bright Blue */
+  --secondary-accent: #8A2BE2;   /* Purple accent */
+  --text-primary: #2D3748;       /* Dark text */
+  --text-secondary: #4A5568;     /* Light secondary text */
+  --border-color: #E2E8F0;       /* Light border */
+  --card-background: #fff;       /* White cards */
+  --card-shadow: rgba(0, 0, 0, 0.1);
+  --hover-color: #e2e8f0;
+}
+
+/* Nebula Theme */
+[data-theme='nebula'] {
+  --background-color: #1a202c;
+  --primary-accent: #8A2BE2;
+  --secondary-accent: #3182CE;
+  --text-primary: #E2E8F0;
+  --text-secondary: #A0AEC0;
+  --border-color: #2D3748;
+  --card-background: #2D3748;
+  --hover-color: #4a5568;
+}
+
+/* Body Styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+  background: linear-gradient(-45deg, #1a202c, #2d3748, #1a202c);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Mobile responsiveness for smaller screens */
 @media (max-width: 600px) {
-  .form-grid { grid-template-columns: 1fr; }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 2.2em; /* Smaller font for hero on mobile */
+  }
+  .hero p {
+    font-size: 1em;
+  }
+  .profile-form {
+    padding: 30px;
+  }
 }

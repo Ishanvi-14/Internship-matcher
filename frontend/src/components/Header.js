@@ -1,8 +1,8 @@
 // src/components/Header.js
 import React from 'react';
-import './Header.css'; // We'll create this CSS file next
+import './Header.css'; // Ensure CSS is properly set up for the new layout
 
-const Header = ({ isLowLatency, onToggleLowLatency, onLanguageChange }) => {
+const Header = ({ onLanguageChange, username, onLogout }) => {
   return (
     <header className="app-header">
       <div className="logo">Disha 🚀</div>
@@ -12,14 +12,13 @@ const Header = ({ isLowLatency, onToggleLowLatency, onLanguageChange }) => {
           <button onClick={() => onLanguageChange('hi')}>हिन्दी</button>
           <button onClick={() => onLanguageChange('mr')}>मराठी</button>
         </div>
-        <div className="low-latency-toggle">
-          <label htmlFor="feather-mode">Feather Mode 🪶</label>
-          <input
-            type="checkbox"
-            id="feather-mode"
-            checked={isLowLatency}
-            onChange={onToggleLowLatency}
-          />
+        <div className="user-info">
+          {username && (
+            <>
+              <span>Welcome, {username}!</span>
+              <button onClick={onLogout} className="logout-button">Logout</button>
+            </>
+          )}
         </div>
       </div>
     </header>
