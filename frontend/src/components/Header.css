@@ -2,15 +2,12 @@
 
 /* Default "Glassmorphism" Effect for Header */
 .app-header {
-  background: rgba(22, 27, 34, 0.7); /* Semi-transparent background */
-  backdrop-filter: blur(10px); /* Adds blur effect to background */
-  border-bottom: 1px solid var(--border-color); /* Border at the bottom */
-  
-  /* Sticky header on scroll */
+  background: rgba(22, 27, 34, 0.7);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 100;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -19,10 +16,14 @@
   box-sizing: border-box;
 }
 
+[data-theme='light'] .app-header {
+  background: rgba(255, 255, 255, 0.7);
+}
+
 /* High Contrast Mode */
-.high-contrast .app-header {
-  background: var(--background-color); /* Solid background in high contrast */
-  backdrop-filter: none; /* No blur effect in high contrast mode */
+[data-theme='contrast'] .app-header, .high-contrast .app-header {
+  background: var(--background-color);
+  backdrop-filter: none;
 }
 
 /* Styling for the Logo */
@@ -51,18 +52,10 @@
 }
 
 .language-switcher button:hover {
-  color: var(--primary-accent); /* Highlight color on hover */
+  color: var(--primary-accent);
 }
 
-/* Low Latency Toggle Styling */
-.low-latency-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-secondary);
-}
-
-/* User Info Section - Display username and logout button */
+/* User Info Section */
 .user-info {
   display: flex;
   align-items: center;
@@ -72,8 +65,8 @@
 
 /* Logout Button Styling */
 .logout-button {
-  background: var(--border-color); /* Border color as background */
-  color: var(--text-primary); /* Text color for the button */
+  background: var(--border-color);
+  color: var(--text-primary);
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 6px;
@@ -81,7 +74,17 @@
   transition: background-color 0.3s ease;
 }
 
-/* Hover effect for the logout button */
 .logout-button:hover {
-  background-color: var(--hover-color); /* Define this in your theme */
+  background-color: var(--hover-color);
+}
+
+/* ADDED: Light Mode Text & Button Color Fixes */
+[data-theme='light'] .app-header .logo,
+[data-theme='light'] .app-header .user-info,
+[data-theme='light'] .app-header .logout-button {
+    color: var(--text-primary); /* Uses the dark text color from the light theme */
+}
+
+[data-theme='light'] .app-header .language-switcher button {
+    color: var(--text-secondary); /* Uses the secondary dark text color */
 }
